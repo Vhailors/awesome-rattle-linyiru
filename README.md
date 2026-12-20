@@ -309,6 +309,7 @@ Work that uses the proof assistant on its own, with no Rattle code.
 
 - [lahavi/awesome-rattle](https://github.com/lahavi/awesome-rattle) - Another community list, with press coverage of the release.
 - [mikamika06/awesome-rattle](https://github.com/mikamika06/awesome-rattle) - Another community list, with a DOI link for each paper in upstream's acknowledgments.
+- [made with rattle](https://madewithrattle.com/) - A catalogue of 20 Rattle programs and proofs, from upstream's examples to community projects. Each page quotes the contract from source and says how far the proof reaches, as the project's README states; the site does not rebuild or re-prove anything.
 
 ## Contributing
 
