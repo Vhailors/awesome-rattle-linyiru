@@ -154,6 +154,7 @@ Everything official lives in one repository. There is no website, package regist
 - [antt-vscode](https://github.com/zwade/antt-vscode) - A thin VS Code client for `antt lsp`: diagnostics, hover types, go to definition and formatting.
 - [tree-sitter-antt](https://github.com/edom-editor/tree-sitter-antt) - Upstream's AnTT grammar repackaged with its generated parser and a Rust binding.
 - [rattle-validator-vscode](https://github.com/nmdavi/rattle-validator-vscode) - Runs the Rattle CLI on open, save or while typing, and shows its errors in the Problems panel.
+- [rattle-lsp](https://github.com/oxura/rattle-lsp) - A language server written in Rattle, with completion, navigation and diagnostics, and a JSON and MCP interface that proposes checked edits for agents.
 
 ### Build and install
 
@@ -166,6 +167,8 @@ Upstream ships no binaries, and estimates four to six hours for a bootstrap on 1
 - [hiss](https://github.com/mikamika06/hiss) - A cargo-like build tool with `build`, `run`, `prove` and `test` that runs the compiler's own steps without Bazel.
 - [rattle-pm](https://github.com/Zdgsd/rattle-pm) - A prototype package manager in which a package is a tagged Git repository and the lockfile pins revision and content hash.
 - [maraca](https://maraca.dev/) - Unofficial package manager, build driver, and source registry for Rattle crates, programs, and AnTT libraries, with `Seed.toml` manifests, `Seed.lock` pinning, and a native build, prove, and test runner that works against any local Rattle checkout without Bazel ([source](https://github.com/apenugon/maraca)).
+- [rattle-harness](https://github.com/pandalee99/rattle-harness) - Runs one test by name, reruns only the failures, and checks a library's proofs on their own, in a Bazel project.
+- [rattle-scales](https://github.com/adamm285-dev/rattle-scales) - A package manager without Bazel, with a build planner and an auditor of specifications. Work in progress.
 
 ### Review and auditing
 
@@ -177,6 +180,7 @@ A proof shows that code meets its contract, not that the contract asks for the r
 - [rattle-specgap](https://github.com/Mukkandi-Sridhar/rattle-specgap) - Differential fuzzing of AnTT's fast kernel against its proved kernel, and fuzzing of the grammar specification for gaps between text and intent.
 - [Guarantee Lab](https://github.com/trapperl/guarantee-lab) - A research prototype that checks a small Rattle function and its contract against an independent policy over every input, using its own interpreter for a limited fragment.
 - [rattle-anything](https://github.com/fatihuzuntas/rattle-anything) - A Rust CLI for porting one pure function: it records the original, replays recorded and held-out inputs against the port, mines candidate contracts and hands the accepted ones to Rattle to prove. Its gate is tested against fifteen deliberately cheating ports on a fake toolchain, and it has not yet been run against a real Rattle build. Limited to functions over unsigned integers and booleans.
+- [rattle-assure](https://github.com/EuanSmith2/rattle-assure) - A Claude Code plugin that sets up Rattle and flags what weakens a verdict, such as `proved = False`, unproved modules and axioms.
 
 ### AI agents
 
@@ -196,6 +200,10 @@ A proof shows that code meets its contract, not that the contract asks for the r
 - [Rattle ALU](https://github.com/innovisora-ai/rattle-alu) - Translates scalar MIR from the reference front end into Google XLS IR and emits Verilog, with equivalence checks and LUT counts for an 8-bit ALU.
 - [elf-in-browser](https://github.com/mikamika06/elf-in-browser) - Runs an unmodified static x86-64 Linux executable in a browser tab inside an emulator compiled to WebAssembly, so the bytes Rattle's theorems are about stay the same.
 - [OpenRattle](https://github.com/Tom-R-Main/OpenRattle) - A community fork of the whole release, started because upstream is not accepting contributions.
+- [rattle-arm](https://github.com/jiayaoqijia/rattle-arm) - A port to Apple silicon and to ARM Linux, with no virtual machine. Proofs end at MIR, and the steps from there to an ARM executable are trusted.
+- [rattle-power](https://github.com/Scottcjn/rattle-power) - A port to POWER, ARM and MIPS Linux and to macOS on Apple silicon. Whole programs built with it are tested, not proved.
+- [rattle-mir2c](https://github.com/cokeandrice/rattle-mir2c) - Translates a small subset of MIR into C11, with a fixed-point geometry kernel, its proofs, and builds for Android and iOS.
+- [relationalproof/rattle-wasm](https://github.com/relationalproof/rattle-wasm) - A WebAssembly backend for a scalar subset of MIR, `bool` and unsigned integers up to `u32`, with an SDK and an Akashi example on Cloudflare Workers. Nothing proves the backend, since the MIR that it reads carries no proof.
 
 ## Libraries
 
@@ -211,6 +219,7 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [Fang](https://github.com/grandimam/fang) - A Flask-like web framework built on a request parser that is proved safe.
 - [RattleWire](https://github.com/relationalproof/RattleWire) - An HTTP/1.1 and WebSocket library in three crates: a protocol core for applications that own their event loop, an epoll runtime and a handler API. Contracts cover WebSocket decoding, encoding and fragment assembly. HTTP verification is partial, and builds joined with the experimental io_uring host have no end-to-end verdict.
 - [Akashi](https://github.com/relationalproof/akashi) - An experimental HTTP framework with a Hono-inspired API, middleware and an epoll runtime. Proofs cover the radix router against a linear-scan specification and the HTTP parser against a byte-level one. The rest relies on tests.
+- [Keratine](https://github.com/benelog/keratine) - A web framework that serves HTTP/1.1 and HTTP/2, in cleartext and over its own TLS 1.3, with an HTTP client, templates, OpenTelemetry tracing and drivers for SQLite, MySQL, PostgreSQL and libSQL. Every crate but the SQLite driver, which calls SQLite's C library, is proved memory safe, and the HTTP head parser, HTTP/2 frames, HPACK and JSON have proved contracts; the rest relies on tests.
 
 ### Serialization and formats
 
@@ -223,6 +232,9 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [coilcsv](https://github.com/iluebbe/coilcsv) - CSV per RFC 4180, proved to read exactly the texts its specification calls CSV and to read back what it writes.
 - [coilback](https://github.com/iluebbe/coilback) - Hex and Base64 per RFC 4648, with a proved round trip and a strict Base64 decoder that takes only what the encoder writes.
 - [coiltile](https://github.com/iluebbe/coiltile) - A QR code encoder proved to draw the standard's picture in the smallest version that fits, from which a specified reader gets the text back. It promises nothing about what a camera sees.
+- [rattle-lz4](https://github.com/liubf21/rattle-lz4) - LZ4 block compression and an AVX2 decoder, both decoders proved equal to one specification and the encoder proved to round-trip.
+- [html5-parser](https://github.com/olivetty/html5-parser) - An HTML5 tokenizer and tree builder, proved never to abort and always to end, that passes all html5lib tokenizer tests.
+- [rattle-mark](https://github.com/benelog/rattle-mark) - A Markdown library for CommonMark with GitHub's extensions, proved to write only fixed strings, escaped text and tags with listed attributes, never to panic and always to end. That the HTML is what CommonMark says is tested, not proved, as are the step counts that end 33 of its loops.
 
 ### Text, cryptography and randomness
 
@@ -231,6 +243,13 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [rattle-rng](https://github.com/ngomes82/rattle-rng) - Seeded SplitMix32 and SplitMix64 generators with constant-time random access, for deterministic simulation across workers.
 - [coilregex](https://github.com/iluebbe/coilregex) - Regular expressions with a search that never backtracks, proved to find the first match and its longest end.
 - [rattle-tls](https://github.com/danieljohnmorris/rattle-tls) - TLS 1.3 on rattle-async, with its own SHA-256, HKDF, X25519, Ed25519, AES-GCM and ChaCha20-Poly1305, tested against known answers and against OpenSSL. The handshake's state machine and the record limits carry contracts, and the cryptography and I/O are built without proofs.
+- [openssl-rattle](https://github.com/jiayaoqijia/openssl-rattle) - Parts of OpenSSL with its structure and names: SHA-2, SHA-3, HMAC, HKDF, AES-GCM and ChaCha20-Poly1305 proved to compute what their standards define. Not constant time.
+- [ed25519-dalek-rattle](https://github.com/jiayaoqijia/ed25519-dalek-rattle) - Ed25519 with the interface of the Rust crate, proved against RFC 8032. Not constant time.
+- [unicode-normalization-rattle](https://github.com/jiayaoqijia/unicode-normalization-rattle) - NFC, NFD, NFKC and NFKD with the interface of the Rust crate, proved against the definitions of the Unicode standard.
+- [rattle-crypto](https://github.com/safdafang/rattle-crypto) - Constant-time helpers, Curve25519, SHA-3 and ML-KEM-768, every crate total and built with its proofs.
+- [rattle-noise](https://github.com/safdafang/rattle-noise) - The Noise Protocol Framework and a hybrid X25519 and ML-KEM-768 variant, on rattle-crypto, with contracts on nonces and the order of the handshake.
+- [rattle-tls](https://github.com/safdafang/rattle-tls) - A sans-IO TLS 1.3 client and server with one cipher suite and a hybrid post-quantum key exchange, with contracts on its state machine and record lengths.
+- [rattle-x509](https://github.com/safdafang/rattle-x509) - Strict DER decoding and X.509 v3 certificate checks with Ed25519 signatures, with no allocation.
 
 ### Algorithms and data
 
@@ -239,6 +258,9 @@ Reusable runtimes and frameworks. Complete servers are listed under Programs, in
 - [coilmend](https://github.com/iluebbe/coilmend) - Reed-Solomon codes over bytes, as QR codes use them, with proved contracts for parity and for mending errors and gaps up to the code's limit.
 - [coildate](https://github.com/iluebbe/coildate) - Gregorian calendar dates with proved day numbering, weekdays and ISO 8601 reading and writing.
 - [Diamondback](https://machatter1.github.io/rattle-queue/) ([source](https://github.com/MacHatter1/rattle-queue)) - In-memory job queue with proved per-job contracts for leases and completion. The browser replays a JavaScript model against recorded native results.
+- [num-bigint-rattle](https://github.com/jiayaoqijia/num-bigint-rattle) - Integers of any size with the interface of the Rust crate, proved to compute what the mathematics says. Not constant time.
+- [rattle-roaringbitmap](https://github.com/OnlyMyRailgun/rattle-roaringbitmap) - Roaring bitmaps of 32-bit integers with AVX2 set operations. The conversions between arrays and bitmaps are proved to keep every member.
+- [rattle-ode](https://github.com/vicgalle/rattle-ode) - Solvers for ordinary differential equations, with proofs of how far the computed answer can be from the true one, floating-point error included.
 
 ## Programs
 
@@ -251,12 +273,15 @@ According to their READMEs, the projects in the first four groups build with Rat
 - [RattleKV](https://github.com/relationalproof/RattleKV) - An experimental in-memory key-value server that speaks a subset of Redis's RESP2, with AnTT proofs of its storage operations and byte-for-byte comparisons against Redis 7.2.4.
 - [QEDB](https://github.com/relationalproof/qedb) - An alpha SQL database with a B+ tree, snapshot isolation and a write-ahead log, with machine-checked contracts for selected parts of the engine. Supports one table with two integer columns so far.
 - [RattleSQL](https://rattlesql.dev/) - A SQLite-compatible database being built from scratch in Rattle. The current engine is read-only, with a machine-checked proof of its variable-length integer decoder ([source](https://github.com/RattleSQL/RattleSQL)).
+- [JomoDB_rattle](https://github.com/ryogrid/JomoDB_rattle) - An embedded key-value store with a B-link tree, transactions and a write-ahead log, ported from C++ with contracts. Its default build skips the proofs.
 
 ### Virtual machines and compilers
 
 - [rattlesnake](https://github.com/BastianMIllan/rattlesnake) - A Solana sBPF virtual machine whose interpreter carries a theorem that it stops where a formal sBPF specification says, in the same state. The specification is tested against Agave.
 - [otp-rattle](https://github.com/jaher/otp-rattle) - A BEAM virtual machine that loads `erlc`-compiled bytecode, with invariants proved in AnTT. Its scope note separates what is proved from what is only compiled and run.
 - [rattle-automata](https://github.com/aarondcarr/rattle-automata) - A cellular automaton proved to follow its rule, and a toy language with a compiler to a stack machine proved to preserve meaning.
+- [evm-rattle](https://github.com/jiayaoqijia/evm-rattle) - An Ethereum Virtual Machine whose opcodes are proved to leave exactly the state that a specification after Ethereum's execution-specs says. Unfinished and unaudited.
+- [eth-rattle](https://github.com/jiayaoqijia/eth-rattle) - Runs Ethereum blocks under every fork, in the Rust dialect. Freedom from undefined behavior is proved; following Ethereum's rules is tested.
 
 ### Graphics and games
 
@@ -266,6 +291,7 @@ According to their READMEs, the projects in the first four groups build with Rat
 - [Lanternwold](https://github.com/mikamika06/lanternwold) - A 3D voxel sandbox in the Rust dialect whose proved build passes. The verdict covers freedom from undefined behaviour, not game logic.
 - [rattledex](https://github.com/Decryptu/rattledex) - A terminal Pokémon sprite viewer ported from Zig and Go versions to compare the languages, built as a proved program.
 - [Rattle to WebAssembly](https://github.com/justbecauselabs/rattle-wasm) - Eight modules of upstream's ray tracer translated through Rust to WebAssembly, with browser demos and a benchmark.
+- [Bob](https://github.com/Bndrwe/bob) - 3D modeling, lighting and path tracing driven by scripts that agents write. The release build skips the proofs; a second build proves the operations safe and its kernel's contracts.
 
 ### Applications and experiments
 
@@ -273,6 +299,13 @@ According to their READMEs, the projects in the first four groups build with Rat
 - [rattle-tckn-iban](https://github.com/berkayvuran/rattle-tckn-iban) - Validators for Turkish national ID numbers and IBANs, proved to return what the published rules say. Includes a log of building the compiler on free GitHub runners.
 - [gjc-rattle](https://github.com/yazzang-homelab/gjc-rattle) - Eight `#[total]` AVX2 byte-scanning functions from a coding agent's hot path, benchmarked against its TypeScript and Rust versions.
 - [Certus](https://github.com/relationalproof/certus) - A research prototype of a browser runtime for AI agents, with a CLI and an MCP server. Proofs cover the action engine's snapshot, node-identity and click-budget checks and the network policy's decisions, not DNS, TLS, JavaScript or what a click does.
+- [rattle-gz](https://github.com/babang1da/rattle-gz) - A gzip and pigz replacement on upstream's deflate. Deflate is proved against a specification of RFC 1951; the header, CRC-32 and command line are tested.
+- [beads_rattle](https://github.com/Dicklesworthstone/beads_rattle) - A port of the issue tracker `br`, each ported command proved to compute what its specification says, and each specification tested against `br`.
+- [lector](https://github.com/olivetty/lector) - A web reader for agents that fetches pages over its own TLS and returns Markdown without hidden text. Memory safety is proved.
+- [rjaq](https://github.com/Constantine3/rjaq) - A jq-style command line tool for JSON and JSONL, aimed at long agent traces.
+- [opentick](https://github.com/RitOnchain/opentick) - A self-hosted charting terminal for markets in one binary, in the Rust dialect.
+- [RattleOS](https://github.com/johnmai-dev/RattleOS) - An x86-64 operating system that boots in QEMU. Mostly in the Rust dialect, with no contracts.
+- [rex](https://github.com/iritur/rex) - An operating system rewritten from the F operating system, whose build refuses `proved = False` outside a trusted base.
 
 ### Rust-dialect ports awaiting a Rattle build
 
@@ -291,6 +324,7 @@ Work that uses the proof assistant on its own, with no Rattle code.
 - [percolator-antt](https://github.com/aeyakovenko/percolator-antt) - An experimental port of a Lean development for a perpetuals protocol: executable models and proofs, all in AnTT.
 - [svm-antt](https://github.com/aeyakovenko/svm-antt) - An experimental model of the Solana runtime pieces that on-chain programs are verified against, with the generic lemmas that program proofs reuse.
 - [btc-pq-antt](https://github.com/quantumkets385/btc-pq-antt) - A small educational experiment that models keyed and unkeyed multi-key state stores from BIP-363.
+- [verified-trajectories](https://github.com/allwinlucious/verified-trajectories) - Motion trajectories for robot joints, with the mathematics proved in Lean and the code in Rattle, tested against Ruckig.
 
 ## Benchmarks
 
@@ -309,7 +343,8 @@ Work that uses the proof assistant on its own, with no Rattle code.
 
 - [lahavi/awesome-rattle](https://github.com/lahavi/awesome-rattle) - Another community list, with press coverage of the release.
 - [mikamika06/awesome-rattle](https://github.com/mikamika06/awesome-rattle) - Another community list, with a DOI link for each paper in upstream's acknowledgments.
-- [made with rattle](https://madewithrattle.com/) - A catalogue of 20 Rattle programs and proofs, from upstream's examples to community projects. Each page quotes the contract from source and says how far the proof reaches, as the project's README states; the site does not rebuild or re-prove anything.
+- [Rattle Apps](https://rattleapps.com) - A searchable directory of programs, libraries and tools written in Rattle. Each entry says what its proofs cover and what they leave out, taken from its README and a count of its source files; the proofs were not re-run. Unofficial.
+- [made with rattle](https://madewithrattle.com/) - A catalogue of Rattle programs and proofs, from upstream's examples to community projects. Each page quotes a contract from source where one was found and says how far the proof reaches; steps that were not checked are marked so. The site does not rebuild or re-prove anything.
 
 ## Contributing
 
